@@ -21,6 +21,10 @@ class Label extends Model
 
     public function vinyls()
     {
-        return $this->hasMany(Vinyl::class, 'label_id');
+        return $this->hasMany(
+            Vinyl::class,
+            'label_id',
+            'label_id'
+        );
     }
 }

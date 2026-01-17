@@ -6,6 +6,7 @@ use Database\Factories\TrackFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Track extends Model
 {
@@ -29,9 +30,13 @@ class Track extends Model
         return $this->belongsTo(Vinyl::class, 'vinyl_id');
     }
 
-    public function artists()
+    public function artists(): BelongsToMany
     {
-        return $this->belongsToMany(Artist::class)
-            ->withPivot('role');
+        return $this->belongsToMany(
+            Artist::class,
+            'artist_track',
+            'track_id',
+            'artist_id'
+        )->withPivot('role');
     }
 }

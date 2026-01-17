@@ -79,12 +79,20 @@ class Vinyl extends Model
 
     public function artist(): BelongsTo
     {
-        return $this->belongsTo(Artist::class);
+        return $this->belongsTo(
+            Artist::class,
+            'artist_id',
+            'artist_id'
+        );
     }
 
     public function label(): BelongsTo
     {
-        return $this->belongsTo(Label::class);
+        return $this->belongsTo(
+            Label::class,
+            'label_id',
+            'label_id'
+        );
     }
 
     public function tracks(): HasMany

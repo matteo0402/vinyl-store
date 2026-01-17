@@ -34,7 +34,7 @@ class VinylSeeder extends Seeder
                 // Tracks (A/B sides, ordered)
                 $trackCount = rand(6, 12);
 
-                Track::factory()
+                $tracks = Track::factory()
                     ->count($trackCount)
                     ->sequence(fn ($sequence) => [
                         'side' => $sequence->index < ($trackCount / 2) ? 'A' : 'B',
@@ -43,6 +43,12 @@ class VinylSeeder extends Seeder
                     ->create([
                         'vinyl_id' => $vinyl->vinyl_id,
                     ]);
+
+                $tracks->each(function ($track) use ($artists) {
+                    $track->artists()->attach(
+                        $artists->random(rand(1,3))->pluck('artist_id')
+                    );
+                });
 
                 // Attach tags (2–5 per vinyl)
                 $vinyl->tags()->attach(
