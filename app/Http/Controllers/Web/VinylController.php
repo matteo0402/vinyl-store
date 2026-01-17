@@ -16,7 +16,7 @@ class VinylController extends Controller
     public function index()
     {
         $vinyls = VinylResource::collection(
-            Vinyl::with(['artist', 'label', 'tracks', 'tracks.artists'])->paginate(20)
+            Vinyl::with(['artist', 'label', 'tracks', 'tracks.artists', 'tags'])->paginate(20)
         );
 
         return view('vinyls.index', compact('vinyls'));
@@ -27,7 +27,7 @@ class VinylController extends Controller
      */
     public function create()
     {
-        //
+        return view('vinyls.create');
     }
 
     /**

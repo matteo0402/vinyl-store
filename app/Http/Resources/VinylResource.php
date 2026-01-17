@@ -33,6 +33,7 @@ class VinylResource extends JsonResource
             'tracks' => new TrackCollection($this->whenLoaded('tracks')),
             'artist' => new ArtistResource($this->whenLoaded('artist')),
             'label' => new LabelResource($this->whenLoaded('label')),
+            'tags' => TagResource::collection($this->whenLoaded('tags')),
         ];
     }
 }
