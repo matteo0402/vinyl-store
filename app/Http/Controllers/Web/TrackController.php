@@ -1,12 +1,13 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Web;
 
-use App\Models\Vinyl;
-use App\Http\Requests\StoreVinylRequest;
-use App\Http\Requests\UpdateVinylRequest;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreTrackRequest;
+use App\Http\Requests\UpdateTrackRequest;
+use App\Models\Track;
 
-class VinylController extends Controller
+class TrackController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -27,7 +28,7 @@ class VinylController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreVinylRequest $request)
+    public function store(StoreTrackRequest $request)
     {
         //
     }
@@ -35,7 +36,7 @@ class VinylController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Vinyl $vinyl)
+    public function show(Track $track)
     {
         //
     }
@@ -43,7 +44,7 @@ class VinylController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Vinyl $vinyl)
+    public function edit(Track $track)
     {
         //
     }
@@ -51,7 +52,7 @@ class VinylController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateVinylRequest $request, Vinyl $vinyl)
+    public function update(UpdateTrackRequest $request, Track $track)
     {
         //
     }
@@ -59,7 +60,7 @@ class VinylController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Vinyl $vinyl)
+    public function destroy(Track $track)
     {
         //
     }
