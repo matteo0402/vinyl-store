@@ -20,10 +20,26 @@
                             <li>
                                 {{ $track->side }}{{ $track->position }}: {{ $track->title }}
                                 @if($track->artists->isNotEmpty())
-                                    <span class="text-gray-500 text-sm">
-                                        (feat. {{ $track->artists->pluck('name')->join(', ') }})
+                                    <span class="text-gray-500 text-sm">(feat.
+                                         @foreach($track->artists as $artist)
+                                            <a href="{{ route('vinyls.create', $artist->artist_id) }}" class="underline hover:text-blue-600">
+                                                {{ $artist->name }}
+                                            </a>@if(!$loop->last), @endif
+                                        @endforeach
+                                        <a>)</a>
                                     </span>
                                 @endif
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+
+                <div class="mt-3">
+                    <h3 class="font-medium">Tags:</h3>
+                    <ul class="list-disc list-inside text-gray-600">
+                        @foreach($vinyl->tags as $tag)
+                            <li>
+                                {{ $tag->name }}
                             </li>
                         @endforeach
                     </ul>
