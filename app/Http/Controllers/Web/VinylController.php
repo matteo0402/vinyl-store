@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreVinylRequest;
 use App\Http\Requests\UpdateVinylRequest;
 use App\Http\Resources\VinylResource;
+use App\Models\Artist;
+use App\Models\Label;
+use App\Models\Tag;
 use App\Models\Vinyl;
 
 class VinylController extends Controller
@@ -27,7 +30,11 @@ class VinylController extends Controller
      */
     public function create()
     {
-        return view('vinyls.create');
+        $artists = Artist::query()->get();
+        $labels = Label::query()->get();
+        $tags = Tag::query()->get();
+
+        return view('vinyls.create', compact('artists', 'labels', 'tags'));
     }
 
     /**
