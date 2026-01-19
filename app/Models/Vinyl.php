@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Database\Factories\VinylFactory;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -110,6 +112,33 @@ class Vinyl extends Model
             'vinyl_id',         // foreign key on pivot
             'tag_id'            // related key on pivot
         );
+    }
+
+    #[Scope]
+    protected function filter(Builder $query, array $filters): Builder
+    {
+        return $query
+            ->when($filters['size'] ?? null, fn ($q, $size) =>
+            $q->where('size', $size)
+            )
+            ->when($filters['speed'] ?? null, fn ($q, $speed) =>
+            $q->where('speed', $speed)
+            )
+            ->when($filters['condition'] ?? null, fn ($q, $condition) =>
+            $q->where('condition', $condition)
+            )
+            ->when($filters['price_min'] ?? null, fn ($q, $min) =>
+            $q->where('price', '>=', $min)
+            )
+            ->when($filters['price_max'] ?? null, fn ($q, $max) =>
+            $q->where('price', '<=', $max)
+            )
+            ->when($filters['artist_id'] ?? null, fn ($q, $artistId) =>
+            $q->where('artist_id', $artistId)
+            )
+            ->when($filters['label_id'] ?? null, fn ($q, $labelId) =>
+            $q->where('label_id', $labelId)
+            );
     }
 
     protected static function booted(): void

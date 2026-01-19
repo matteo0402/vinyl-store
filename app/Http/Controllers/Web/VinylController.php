@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreVinylRequest;
 use App\Http\Requests\UpdateVinylRequest;
+use App\Http\Requests\VinylIndexRequest;
 use App\Http\Resources\VinylResource;
 use App\Models\Artist;
 use App\Models\Label;
@@ -16,11 +17,25 @@ class VinylController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(VinylIndexRequest $request)
     {
+        $filters = $request->validated();
+
+        $query = Vinyl::query()
+            ->with(['artist', 'label', 'tracks.artists', 'tags']);
+
+        if (!empty($filters)) {
+            $query->filter($filters);
+        }
+
+        if (!empty($filters['search'])) {
+            $query->whereFullText('title', $filters['search']);
+        }
+
         $vinyls = VinylResource::collection(
-            Vinyl::with(['artist', 'label', 'tracks', 'tracks.artists', 'tags'])->paginate(20)
+            $query->paginate(20)->withQueryString()
         );
+
 
         return view('vinyls.index', compact('vinyls'));
     }
@@ -50,7 +65,8 @@ class VinylController extends Controller
      */
     public function show(Vinyl $vinyl)
     {
-        //
+        $vinyl->load(['artist', 'label', 'tracks.artists', 'tags']);
+        return view('vinyls.show', compact('vinyl'));
     }
 
     /**
