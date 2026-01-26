@@ -2,53 +2,22 @@
 
 namespace App\Models;
 
+use App\Favoritable;
 use Database\Factories\VinylFactory;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Carbon;
 
-/**
- * @property string $vinyl_id
- * @property string $artist_id
- * @property string $label_id
- *
- * @property string $title
- * @property string $description
- * @property string|null $image_url
- * @property string $slug
- *
- * @property '7'|'10'|'12' $size
- * @property '33'|'45'|'78' $speed
- * @property int $vinyl_count
- * @property string $condition
- *
- * @property string $price
- * @property int|null $release_year
- * @property string|null $catalog_number
- * @property string|null $country
- *
- * @property int $stock
- * @property array|null $extras
- *
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- *
- * @property-read Artist $artist
- * @property-read Label $label
- * @property-read Collection<int, Track> $tracks
- * @property-read Collection<int, Tag> $tags
- */
 class Vinyl extends Model
 {
     /** @use HasFactory<VinylFactory> */
-    use HasFactory, HasUuids;
+    use HasFactory, HasUuids, Favoritable;
 
     protected $primaryKey = 'vinyl_id';
     public $incrementing = false;
@@ -108,9 +77,17 @@ class Vinyl extends Model
     {
         return $this->belongsToMany(
             Tag::class,
-            'tag_vinyl',        // pivot table
+            'tag_vinyl',                // pivot table
             'vinyl_id',         // foreign key on pivot
             'tag_id'            // related key on pivot
+        );
+    }
+
+    protected function price(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $value / 100,
+            set: fn ($value) => $value * 100,
         );
     }
 
