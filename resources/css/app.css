@@ -4,3 +4,14 @@
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
+
+@layer base {
+    button,
+    input,
+    textarea,
+    select,
+    img,
+    .card {
+        @apply rounded-lg;
+    }
+}
